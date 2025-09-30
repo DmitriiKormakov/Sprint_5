@@ -1,5 +1,6 @@
 import random
 import string
+from data import UserData
 
 
 def generate_email():
@@ -22,4 +23,4 @@ def generate_name():
     """
     Генерация имени
     """
-    return "Дмитрий Кормаков"
+    return UserData.NAME

@@ -13,34 +13,31 @@ class TestConstructor:
 
         driver.find_element(*Locators.SAUCES_CATEGORY).click()
         WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(Locators.SAUCES_CATEGORY)
+            EC.element_to_be_clickable(Locators.SAUCES_CATEGORY)
         )
 
         driver.find_element(*Locators.BUNS_CATEGORY).click()
-        buns_element = WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(Locators.BUNS_CATEGORY)
+        active_section = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(Locators.ACTIVE_CATEGORY)
         )
-
-        assert buns_element.text == "Булки"
+        assert "Булки" in active_section.text
 
     def test_switch_to_sauces_section(self, driver):
         """Переключение на раздел 'Соусы'"""
         driver.get(Data.MAIN_PAGE)
 
         driver.find_element(*Locators.SAUCES_CATEGORY).click()
-        sauces_element = WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(Locators.SAUCES_CATEGORY)
+        active_section = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(Locators.ACTIVE_CATEGORY)
         )
-
-        assert sauces_element.text == "Соусы"
+        assert "Соусы" in active_section.text
 
     def test_switch_to_fillings_section(self, driver):
         """Переключение на раздел 'Начинки'"""
         driver.get(Data.MAIN_PAGE)
 
         driver.find_element(*Locators.TOPPINGS_CATEGORY).click()
-        fillings_element = WebDriverWait(driver, 10).until(
-            EC.visibility_of_element_located(Locators.TOPPINGS_CATEGORY)
+        active_section = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(Locators.ACTIVE_CATEGORY)
         )
-
-        assert fillings_element.text == "Начинки"
+        assert "Начинки" in active_section.text
